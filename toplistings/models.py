@@ -1,0 +1,15 @@
+from django.db import models
+
+class TopListing(models.Model):
+    name = models.CharField(max_length=255)
+    category = models.CharField(max_length=100)
+    price = models.DecimalField(max_digits=10, decimal_places=2)
+    old_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
+    rating = models.PositiveIntegerField(default=0)
+    discount = models.PositiveIntegerField(default=0)
+    is_new = models.BooleanField(default=False)
+    image = models.ImageField(upload_to='toplistings/', blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.name
